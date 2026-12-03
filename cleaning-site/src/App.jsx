@@ -91,7 +91,7 @@ function PropStep({ svc, d, u }) {
           <FCheck label="Inside oven clean" checked={d.oven} onChange={v => u('oven', v)} />
           <FCheck label="Inside fridge clean" checked={d.fridge} onChange={v => u('fridge', v)} />
           <FCheck label="Interior windows" checked={d.windows} onChange={v => u('windows', v)} />
-          <FCheck label="Ironing service" checked={d.ironing} onChange={v => u('ironing', v)} />
+          <FCheck label="Housekeeping help (beds, tidying, laundry, ironing)" checked={d.housekeeping} onChange={v => u('housekeeping', v)} />
         </div>
       </div>
     </div>
@@ -151,7 +151,7 @@ function buildExtras(svc, d) {
     if (d.oven)     lines.push('Extra: Inside oven clean ✓');
     if (d.fridge)   lines.push('Extra: Inside fridge clean ✓');
     if (d.windows)  lines.push('Extra: Interior windows ✓');
-    if (d.ironing)  lines.push('Extra: Ironing service ✓');
+    if (d.housekeeping) lines.push('Extra: Housekeeping help (beds, tidying, laundry, ironing) ✓');
   } else if (svc === 'presale') {
     if (d.beds)      lines.push(`Bedrooms: ${d.beds}`);
     if (d.baths)     lines.push(`Bathrooms: ${d.baths}`);
@@ -183,8 +183,8 @@ function buildExtras(svc, d) {
 const SERVICES = [
   {
     id: 'residential', label: 'Residential', title: 'Residential Cleaning', Icon: Repeat, tag: 'Most requested',
-    desc: 'Weekly, fortnightly, or one-off cleans tailored to your home and routine. Consistent, reliable service you can count on every single visit.',
-    items: ['Kitchen, bathrooms & living areas', 'Floors vacuumed & mopped', 'Dusting & surface wipe-down', 'Beds made (on request)', 'Same trusted cleaner each visit'],
+    desc: 'Weekly, fortnightly, or one-off cleans tailored to your home and routine. Need a hand with the rest? We also help with housekeeping at the same hourly rate.',
+    items: ['Kitchen, bathrooms & living areas', 'Floors vacuumed & mopped', 'Dusting & surface wipe-down', 'Housekeeping: beds, tidying, laundry & ironing', 'Same hourly rate, no extra fees'],
     note: 'Weekly, fortnightly or one-off',
   },
   {
